@@ -1,98 +1,94 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# TaskFlow API
+> API RESTful para la gestión colaborativa de proyectos y tareas.
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+TaskFlow es una API desarrollada con **NestJS** y **TypeORM**, diseñada para equipos que necesitan una herramienta simple pero potente para organizar su trabajo.  
+Permite manejar **equipos**, **proyectos**, **listas de tareas**, **tareas asignadas** y **comentarios**, todo con autenticación segura basada en JWT.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+---
 
-## Description
+## Características principales
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- Registro e inicio de sesión con **JWT**
+- Gestión de **equipos** (creación, invitación y eliminación de miembros)
+- Creación de **proyectos** dentro de equipos
+- Organización por **listas de tareas** (Por hacer, En progreso, Hecho, etc.)
+- Asignación de tareas a usuarios del equipo
+- Control de acceso con **autorización basada en pertenencia**
+- Movimiento de tareas entre listas
+- Comentarios en tareas 
+- **Contraseñas hasheadas** y **rutas protegidas**
 
-## Project setup
+---
 
-```bash
-$ npm install
-```
+## Tecnologías utilizadas
 
-## Compile and run the project
+- [NestJS](https://nestjs.com/)
+- [TypeORM](https://typeorm.io/)
+- [freesqldatabase](https://www.freesqldatabase.com/)
+- [bcrypt](https://www.npmjs.com/package/bcrypt)
+- [jsonwebtoken](https://www.npmjs.com/package/jsonwebtoken)
+- [class-validator](https://github.com/typestack/class-validator)
 
-```bash
-# development
-$ npm run start
+---
 
-# watch mode
-$ npm run start:dev
+## Instalación y configuración
 
-# production mode
-$ npm run start:prod
-```
-
-## Run tests
+### 1. Clonar el repositorio
 
 ```bash
-# unit tests
-$ npm run test
+git clone https://github.com/emanuelongo/task_flow.git
+cd task_flow
 
-# e2e tests
-$ npm run test:e2e
+---
 
-# test coverage
-$ npm run test:cov
-```
+### 2. Instalar dependencias
 
-## Deployment
+npm install
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+### 3. Configurar variables de entorno
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Crea un archivo .env en la raíz del proyecto:
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+DB_HOST=**sql5.freesqldatabase.com**
+DB_PORT=**3306**
+DB_USERNAME=**sql5802163**
+DB_PASSWORD=**qfE7SsGttI**
+DB_DATABASE=**sql5802163**
+JWT_SECRET=**una_clave_secreta_muy_larga_con_demasiada_longitud_como_para_el_examen**
+JWT_EXPIRES_IN=**1h**
+SALT_ROUNDS=**10**
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### 4. Ejecutar el servidor en desarrollo
 
-## Resources
+npm run start:dev
 
-Check out a few resources that may come in handy when working with NestJS:
+### 5. Pruebas manuales sugeridas con POSTMAN u otro
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+POST /users/register { "email":"a@b.com","password":"123456" } 
 
-## Support
+POST /auth/login { "email":"a@b.com","password":"123456" } → copia access_token 
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+Authorization header: Authorization: Bearer <token> 
 
-## Stay in touch
+POST /teams { "name":"Equipo Alfa" } → crea team y líder (el usuario creado) 
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+POST /teams/:teamId/invite (solo leader) { "email":"user2@x.com" } 
 
-## License
+POST /teams/:teamId/projects (member) { "name":"Proyecto 1" } 
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+POST /projects/:projectId/lists { "name":"Por Hacer" } 
+
+POST /lists/:listId/tasks { "title":"Tarea 1","description":"...","assigneeIds":[2] } 
+
+PATCH /tasks/:taskId/move { "toListId": otherListId } 
+
+PATCH /tasks/:taskId/assign { "assigneeIds":[2,3] } 
+
+POST /tasks/:taskId/comments { "text":"Buen trabajo" }
+
+
+**Emanuel Gallego Cano**
+**egallego086@soyudemedellin.edu.co**
+**emanuel1001cano@gmail.com**
+
+**Universidad de Medellín**
